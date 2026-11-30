@@ -895,7 +895,7 @@
               const priceNum = Number(pkg.Price) || 0;
               const qtyNum = Number(pkg.Quantity) || 0;
               const qtyCell = qtyNum > 0 && qtyNum <= 50
-                ? '<span class="low-stock-note">Low Inventory &mdash; First Come, First Served</span>'
+                ? '<span class="low-stock-note">Limited Quantity &mdash; First Come, First Served</span>'
                 : String(pkg.Quantity || 0);
               return `
                 <tr class="menu-row">
@@ -1066,7 +1066,7 @@
       const bulkJson = escapeAttr(JSON.stringify(pkg.bulkRules || []));
       const qtyNum = Number(pkg.Quantity) || 0;
       const qtyCell = qtyNum > 0 && qtyNum <= 50
-        ? '<span class="low-stock-note">Low Inventory &mdash; First Come, First Served</span>'
+        ? '<span class="low-stock-note">Limited Quantity &mdash; First Come, First Served</span>'
         : String(pkg.Quantity || 0);
 
       return `
