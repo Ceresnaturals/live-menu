@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ceres wholesale order form</title>
-<meta name="claude:search" content="A wholesale order request form for a cannabis brand's dispensary buyers. Buyers enter their license and contact details, pick quantities in multiples of five from a product menu grouped by line, tick free samples product by product, and review the order before sending. Warm paper and botanical ink styling with strain-type badges, THC figures and terpene bars, like an apothecary product guide.">
+<meta name="claude:search" content="A wholesale order request form for a cannabis brand's dispensary buyers, with pre-rolls, infused pre-rolls, blunts, carts and vapes. Buyers enter their license and contact details, pick quantities in multiples of five from a product menu grouped by line, tick free samples product by product, and review the order before sending. Warm paper and botanical ink styling with strain-type badges, THC figures and terpene bars, like an apothecary product guide.">
 <script>if(window.self!==window.top)document.documentElement.classList.add('embed');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -342,6 +342,7 @@ const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'a
 const SECTIONS = [
   {key:'Pre-Roll', title:'Pre-Rolls', id:'pre-rolls', desc:'Classic single-strain pre-rolls with smooth burn and true flavor.'},
   {key:'Infused Pre-Rolls', title:'Infused Pre-Rolls', id:'infused', desc:'Premium infused pre-rolls crafted for potency and consistency.'},
+  {key:'Blunts', title:'Blunts', id:'blunts', desc:'2g diamond-infused blunts.'},
   {key:'Cart', title:'Carts', id:'carts', desc:'High-quality distillate cartridges available in multiple sizes.'},
   {key:'Vape', title:'Vapes', id:'vapes', desc:'Disposable all-in-one vapor products in standard and large formats.'},
   {key:'Other', title:'Other', id:'other', desc:'Limited-run and specialty products.'}
@@ -418,7 +419,8 @@ function terpList(pkg) {
 function groupPackagesForDisplay(arr) {
   const g = {
     Tincture: {'Zen Drops':[], 'Drift Drops':[], 'Lucid Drops':[], 'Pure Drops':[]},
-    'Infused Pre-Rolls': {'Diamond Cut':[], 'Double Diamonds':[], 'Relic':[], 'Ritual':[]},
+    'Infused Pre-Rolls': {'Diamond Cut':[], 'Double Diamonds':[]},
+    Blunts: {'Relic':[], 'Ritual':[]},
     'Pre-Roll': [], Cart: {'1 gram':[], '2 gram':[]}, Vape: {'1 gram':[], '2 gram':[]}, Other: []
   };
   arr.forEach(pkg => {
@@ -430,8 +432,8 @@ function groupPackagesForDisplay(arr) {
     }
     if (['pre-roll','preroll','pr ','infused joint','double diamonds','diamond cut','relic','ritual','blunt'].some(x => name.includes(x))) {
       if (name.includes('double diamonds')) g['Infused Pre-Rolls']['Double Diamonds'].push(pkg);
-      else if (name.includes('relic')) g['Infused Pre-Rolls'].Relic.push(pkg);
-      else if (name.includes('ritual')) g['Infused Pre-Rolls'].Ritual.push(pkg);
+      else if (name.includes('relic')) g.Blunts.Relic.push(pkg);
+      else if (name.includes('ritual')) g.Blunts.Ritual.push(pkg);
       else if (name.includes('lore infused pr') || name.includes('diamond cut')) g['Infused Pre-Rolls']['Diamond Cut'].push(pkg);
       else g['Pre-Roll'].push(pkg);
       return;
