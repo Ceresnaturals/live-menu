@@ -8,15 +8,15 @@
 <script>if(window.self!==window.top)document.documentElement.classList.add('embed');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Ceres wholesale order form. Visual system from the Greenlight product guide (paper, botanical
-   ink, strain colours, terpene bars), tuned with an Impeccable pass: AA contrast everywhere,
-   display serif on titles only, fixed type scale, one signature move (bulk-price meters). */
+/* Ceres wholesale order form. Inspired by the Greenlight product guide (strain colours, terpene
+   bars), tuned with Impeccable: AA contrast, sage ground from the Ceres green, Righteous titles to
+   echo the logo lettering, fixed type scale, one signature move (bulk-price meters). */
 :root{
   color-scheme:light;
-  --paper:#f4f0e6;--paper-2:#fffdf7;--panel:#ebe6d8;--ink:#1b2116;--ink-soft:#454b3a;--ink-faint:#62665a;
-  --line:#d8d2c0;--green:#2f6b3d;--green-deep:#1f4a2a;--on-green:#fff;--tint:rgba(47,107,61,.09);
+  --paper:#edf1e9;--paper-2:#ffffff;--panel:#e3e9dc;--ink:#1b2116;--ink-soft:#454b3a;--ink-faint:#5c6155;
+  --line:#d3dacb;--green:#2f6b3d;--green-deep:#1f4a2a;--on-green:#fff;--tint:rgba(47,107,61,.09);
   --warn:#a8401f;--warn-bg:rgba(168,64,31,.1);--amber:#9c5418;
   --shadow:0 1px 2px rgba(27,33,22,.05),0 8px 22px -14px rgba(31,74,42,.3);--r:14px;
   --indica:#6b4e8f;--sativa:#9c5418;--hybrid:#2e7a50;--unknown:#6f6c5d;
@@ -85,11 +85,12 @@ main{max-width:1320px;margin:0 auto;padding:20px clamp(16px,3vw,32px) 40px}
 /* sections */
 .sec{margin-bottom:34px}
 .sec>header{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin-bottom:12px}
-.sec h2,.panel h2{font-family:'Fraunces',serif;font-weight:600;font-size:26px;line-height:1.1;color:var(--ink)}
+.sec h2,.panel h2{font-family:'Righteous','Hanken Grotesk',sans-serif;font-weight:400;font-size:26px;line-height:1.1;color:var(--green-deep)}
 .sec>header p{font-size:14px;color:var(--ink-faint)}
 .tablewrap{border:1px solid var(--line);border-radius:var(--r);background:var(--paper-2);overflow:hidden}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
-col.c1{width:19%}col.c2{width:10%}col.c9{width:12%}col.c3{width:20%}col.c4{width:7%}col.c5{width:8%}col.c6{width:12%}col.c7{width:5%}col.c8{width:7%}
+/* fixed columns hold controls and numbers; product, cannabinoids and terpenes share the rest */
+col.c2{width:112px}col.c4{width:84px}col.c5{width:88px}col.c6{width:156px}col.c7{width:68px}col.c8{width:96px}
 thead th{font-size:13px;font-weight:600;color:var(--ink-faint);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 th.r,td.r{text-align:right}th.c,td.c{text-align:center}
 tbody tr{border-bottom:1px solid var(--line)}
@@ -121,22 +122,24 @@ tr.soldout td{color:var(--ink-faint);font-size:14px}
 .thc small{font-size:13px;color:var(--ink-faint);font-weight:500}
 .thcwrap{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
 .unit{font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--green-deep);background:var(--tint);border:1px solid color-mix(in srgb,var(--green) 30%,transparent);padding:1px 6px;border-radius:6px;position:relative;top:-1px}
-/* other cannabinoids, same chips as the Greenlight guide: name on top, % below */
+/* other cannabinoids: name on top, % below */
 .cannlist{display:flex;flex-wrap:wrap;gap:4px}
 .cn{display:flex;flex-direction:column;align-items:center;line-height:1.15;border:1px solid var(--line);border-radius:6px;padding:3px 7px;min-width:42px;background:var(--paper)}
 .cn b{font-size:11px;font-weight:700;color:var(--ink-faint)}
 .cn i{font-style:normal;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.terps{display:flex;flex-direction:column;gap:3px}
-.tbar{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-soft)}
-.tbar .tn{display:flex;align-items:center;gap:6px;width:120px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.terps{display:flex;flex-direction:column;gap:5px}
+/* name and value on one line, the bar underneath at full column width */
+.tbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;row-gap:3px;font-size:13px;color:var(--ink-soft)}
+.tbar .tn{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbar .track{grid-column:1/-1;height:4px}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.track{border-radius:3px;background:var(--line);overflow:hidden}
 .fill{display:block;height:100%;border-radius:3px;min-width:2px}
-.tv{width:40px;text-align:right;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.tv{text-align:right;color:var(--ink-faint);font-variant-numeric:tabular-nums}
 .ttot,.none{font-size:13px;color:var(--ink-faint)}
 .avail{font-weight:600}
 .price{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.price s{font-weight:500;color:var(--ink-faint);margin-right:6px}
+.price s{display:block;font-weight:500;font-size:13px;color:var(--ink-faint)}
 .price .now{color:var(--green-deep)}
 .tot{font-weight:700;font-variant-numeric:tabular-nums}
 
@@ -194,6 +197,7 @@ tr.soldout td{color:var(--ink-faint);font-size:14px}
   tr.prod td.c-prod{display:block;text-align:left;border-bottom:1px solid var(--line);padding:12px 14px 11px}
   tr.prod td.c-prod::before,tr.prod td.c-smp::before{display:none}
   tr.prod td.c-terps,tr.prod td.c-cann{display:block;text-align:left}
+  .tbar{grid-template-columns:150px minmax(0,1fr) auto}.tbar .track{grid-column:2;grid-row:1}.tbar .tv{grid-column:3;grid-row:1}
   tr.prod td.c-terps::before,tr.prod td.c-cann::before{display:block;margin-bottom:6px}
   tr.prod td.c-smp{justify-content:flex-start;padding-left:4px}
   .smp-lbl{display:inline;font-size:14px;font-weight:600;color:var(--ink-soft)}
@@ -247,8 +251,8 @@ html.embed .orderbar{position:static;border-radius:var(--r)}
 .status.ok{background:var(--tint);color:var(--ink)}
 .status pre{white-space:pre-wrap;font-size:14px;margin-top:8px;font-family:inherit;color:var(--ink-soft)}
 footer.foot{max-width:1320px;margin:0 auto;padding:18px clamp(16px,3vw,32px) 28px;color:var(--ink-faint);font-size:13px}
-@media(min-width:1001px) and (max-width:1180px){.tbar .track{display:none}.tbar .tn{width:auto;flex:1}
-  td,thead th{padding-inline:8px}thead th{white-space:normal}.stepper button{width:28px}.stepper input{width:36px}.meta{display:none}.edu{margin-left:auto}}
+@media(min-width:1001px) and (max-width:1180px){  .tbar .tn{grid-column:1/-1}.tbar .track{grid-column:1}.tbar .tv{grid-row:2;grid-column:2}
+  td,thead th{padding-inline:8px}thead th{white-space:normal}col.c2{width:112px}col.c4{width:68px}col.c5{width:76px}col.c6{width:112px}col.c7{width:56px}col.c8{width:84px}.stepper button{width:28px}.stepper input{width:36px}.meta{display:none}.edu{margin-left:auto}}
 @media(max-width:860px){header.top{position:static}html{scroll-padding-top:0}}
 @media(max-width:600px){.brand h1{width:220px}.brand span{border-left:0;padding-left:0}.orderbar{border-radius:18px;padding:12px 14px}.orderbar .btn{margin-left:0;width:100%}.meta{margin-left:0;width:100%}.edu{width:100%;justify-content:center}.search{max-width:none}}
 @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
@@ -407,22 +411,24 @@ function analyzeLabResults(pkg) {
   };
 }
 
-// Other cannabinoids, computed as the Greenlight guide does: CBD = CBD + 0.877 x CBDA; others as tested.
-const OTHER_CANN = [['CBD', /^cbd$/], ['CBG', /^cbg$/], ['CBN', /^cbn$/], ['CBC', /^cbc$/], ['THCV', /^thcv$/]];
+// Other cannabinoids: everything tested above zero except the THC that makes up the THC figure
+// (Total THC, Delta-9 THC, THCA). Acid forms are shown as tested.
+const CANN_ORDER = ['CBD', 'CBDA', 'CBG', 'CBGA', 'CBN', 'CBC', 'CBCA', 'THCV', 'THCVA', 'CBDV', 'Delta-8 THC'];
+const CANN_RE = /^(cb[a-z]*|thcv[a-z]*|delta-8 thc)$/i;
 function cannList(pkg) {
   const v = {};
   (pkg.LabResults || []).forEach(r => {
     const raw = String(r.TestTypeName || '');
     if (/stability/i.test(raw)) return;
-    const k = raw.replace(/\s*\(.*$/, '').trim().toLowerCase();
+    const name = raw.replace(/\s*\(.*$/, '').trim();
+    if (!CANN_RE.test(name)) return;
     const x = parseFloat(r.TestResultLevel) || 0;
-    if (!(k in v) || x > v[k]) v[k] = x;
+    const k = name.toUpperCase() === 'DELTA-8 THC' ? 'Delta-8 THC' : name.toUpperCase();
+    if (x > 0 && (!(k in v) || x > v[k])) v[k] = x;
   });
-  if ((v.cbd || 0) + (v.cbda || 0) > 0) v.cbd = (v.cbd || 0) + 0.877 * (v.cbda || 0);
-  return OTHER_CANN.map(([label, re]) => {
-    const key = Object.keys(v).find(k => re.test(k));
-    return key && v[key] > 0 ? {label, v: v[key]} : null;
-  }).filter(Boolean);
+  const rank = k => { const i = CANN_ORDER.indexOf(k); return i < 0 ? 99 : i; };
+  return Object.entries(v).sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]))
+    .map(([k, x]) => ({label: k === 'Delta-8 THC' ? 'Δ8-THC' : k, v: x}));
 }
 
 function terpList(pkg) {
@@ -493,8 +499,8 @@ function terpHtml(p) {
   if (!p.terps.length) return '<span class="none">No terpene data</span>';
   const bars = p.terps.slice(0, 3).map(t => `
     <div class="tbar"><span class="tn"><i class="dot" style="background:var(--t-${t.key})"></i>${esc(t.n)}</span>
-      <span class="track"><span class="fill" style="width:${Math.min(100, t.v / 2 * 100)}%;background:var(--t-${t.key})"></span></span>
-      <span class="tv">${t.v.toFixed(2)}%</span></div>`).join('');
+      <span class="tv">${t.v.toFixed(2)}%</span>
+      <span class="track"><span class="fill" style="width:${Math.min(100, t.v / 2 * 100)}%;background:var(--t-${t.key})"></span></span></div>`).join('');
   return `<div class="terps">${bars}<div class="ttot">Total terpenes ${p.analytes.totalTerpenes}%</div></div>`;
 }
 
@@ -508,7 +514,7 @@ function rowHtml(p) {
     <td class="c-prod"><div class="pname">${esc(nameOf(p))}</div>
       <div class="pmeta">${type !== 'Unknown' ? `<span class="badge b-${type}">${type}</span>` : ''}</div></td>
     <td class="c-thc" data-l="THC"><span class="thcwrap"><span class="thc">${a.totalTHC}<small>%</small></span><span class="unit">THC</span></span></td>
-    <td class="c-cann" data-l="Other cannabinoids">${p.cann.length ? `<div class="cannlist">${p.cann.map(c => `<span class="cn"><b>${c.label}</b><i>${c.v.toFixed(2)}</i></span>`).join('')}</div>` : '<span class="none" aria-label="None listed">—</span>'}</td>
+    <td class="c-cann" data-l="Other cannabinoids">${p.cann.length ? `<div class="cannlist">${p.cann.map(c => `<span class="cn"><b>${c.label}</b><i>${c.v.toFixed(2)}</i></span>`).join('')}</div>` : '<span class="none">None tested</span>'}</td>
     <td class="c-terps" data-l="Top terpenes">${terpHtml(p)}</td>
     <td class="r" data-l="Available">${low ? '<span class="low">Limited quantity, first come first served</span>' : `<span class="avail num">${avail.toLocaleString('en-US')}</span>`}</td>
     <td class="r" data-l="Price" id="p-${i}"></td>
