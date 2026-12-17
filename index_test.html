@@ -55,6 +55,9 @@ html.embed header.top{position:static}
 .brand span{font-size:17px;font-weight:600;color:var(--ink-soft);padding-left:12px;border-left:1px solid var(--line)}
 .meta{margin-left:auto;font-size:13px;color:var(--ink-faint)}
 .meta b{color:var(--ink-soft)}
+.edu{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--green);
+  color:var(--green-deep);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.edu:hover{background:var(--green);color:var(--on-green)}
 .tools{border-top:1px solid var(--line);background:var(--panel)}
 .tools .bar{padding-block:10px}
 .grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -238,7 +241,7 @@ html.embed .orderbar{position:static;border-radius:var(--r)}
 .status pre{white-space:pre-wrap;font-size:14px;margin-top:8px;font-family:inherit;color:var(--ink-soft)}
 footer.foot{max-width:1320px;margin:0 auto;padding:18px clamp(16px,3vw,32px) 28px;color:var(--ink-faint);font-size:13px}
 @media(max-width:860px){header.top{position:static}html{scroll-padding-top:0}}
-@media(max-width:600px){.brand h1{width:220px}.brand span{border-left:0;padding-left:0}.orderbar{border-radius:18px;padding:12px 14px}.orderbar .btn{margin-left:0;width:100%}.meta{margin-left:0;width:100%}.search{max-width:none}}
+@media(max-width:600px){.brand h1{width:220px}.brand span{border-left:0;padding-left:0}.orderbar{border-radius:18px;padding:12px 14px}.orderbar .btn{margin-left:0;width:100%}.meta{margin-left:0;width:100%}.edu{width:100%;justify-content:center}.search{max-width:none}}
 @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
 </style>
 </head>
@@ -250,11 +253,13 @@ footer.foot{max-width:1320px;margin:0 auto;padding:18px clamp(16px,3vw,32px) 28p
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
 </svg>
 <header class="top">
   <div class="bar">
     <div class="brand"><h1 role="img" aria-label="Ceres Naturals">Ceres Naturals</h1><span>Wholesale order request</span></div>
     <div class="meta" id="meta">Loading menu…</div>
+    <a class="edu" href="https://www.ceresnaturals.com/budtender-education" target="_top">Budtender education<svg class="i"><use href="#i-out"/></svg></a>
   </div>
   <div class="tools"><div class="bar">
     <nav class="grp" id="jump" aria-label="Jump to a product line"></nav>
